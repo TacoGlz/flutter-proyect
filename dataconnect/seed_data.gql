@@ -1,0 +1,34 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This is seed data and only accessible to logged in users.") {
+  user1: user_insert(data: {
+    id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    email: "testuser1@example.com",
+    passwordHash: "hashedpassword1",
+    createdAt: "2023-01-01T10:00:00Z",
+    displayName: "Test User One"
+  })
+  user2: user_insert(data: {
+    id: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+    email: "testuser2@example.com",
+    passwordHash: "hashedpassword2",
+    createdAt: "2023-01-01T10:05:00Z",
+    displayName: "Test User Two"
+  })
+  roleAdmin: role_insert(data: {
+    id: "admin-role-id-001",
+    name: "Admin",
+    description: "Administrator role with full privileges"
+  })
+  roleViewer: role_insert(data: {
+    id: "viewer-role-id-002",
+    name: "Viewer",
+    description: "Read-only access role"
+  })
+  userRole1: userRole_insert(data: {
+    userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    roleId: "admin-role-id-001"
+  })
+  userRole2: userRole_insert(data: {
+    userId: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+    roleId: "viewer-role-id-002"
+  })
+}

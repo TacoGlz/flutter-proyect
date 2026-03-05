@@ -1,0 +1,41 @@
+query AllUsersQuery @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  users {
+    id
+    email
+    displayName
+    createdAt
+    photoUrl
+    lastLoginAt
+  }
+}
+
+query UserProfileQuery($userId: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user(id: $userId) {
+    id
+    email
+    displayName
+    profile {
+      bio
+      website
+      location
+    }
+  }
+}
+
+mutation CreateProfileMutation($bio: String, $website: String, $location: String) @auth(level: USER) {
+  profile_insert(data: {
+    userId_expr: "auth.uid",
+    bio: $bio,
+    website: $website,
+    location: $location
+  })
+}
+
+mutation UpdateUserDisplayNameMutation($newDisplayName: String!) @auth(level: USER) {
+  user_update(
+    key: {id_expr: "auth.uid"},
+    data: {
+      displayName: $newDisplayName
+    }
+  )
+}

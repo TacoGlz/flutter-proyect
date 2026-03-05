@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "339597008540",
+    "project_id": "desarrollomi",
+    "storage_bucket": "desarrollomi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:339597008540:android:7ac3d49c9372a2b8435759",
+        "android_client_info": {
+          "package_name": "com.example.copylogin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBukCHDTeYmv6YosoTzBWio-BPaZrbJrhU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

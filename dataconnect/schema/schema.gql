@@ -1,0 +1,35 @@
+type User @table {
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+  lastLoginAt: Timestamp
+  resetPasswordToken: String
+}
+
+type Session @table {
+  sessionToken: String!
+  user: User!
+  createdAt: Timestamp!
+  expiresAt: Timestamp!
+  ipAddress: String
+  userAgent: String
+}
+
+type Profile @table {
+  user: User!
+  bio: String
+  website: String
+  location: String
+}
+
+type Role @table {
+  name: String!
+  description: String
+}
+
+type UserRole @table(key: ["user", "role"]) {
+  user: User!
+  role: Role!
+}
